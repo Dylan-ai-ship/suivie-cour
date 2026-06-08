@@ -1,4 +1,3 @@
-import { supabase } from './lib/supabase'
 import { useState, useEffect, useCallback, useRef } from "react";
 
 const DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
@@ -980,8 +979,8 @@ function Saisie({ data, accId, save, sc }) {
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:8 }}>
               <div><span style={LS}>Semaine</span><select value={cForm.wt} onChange={e=>setCForm({...cForm,wt:e.target.value})} style={IS}><option value='A'>Sem. A</option><option value='B'>Sem. B</option><option value='AB'>A + B</option></select></div>
               <div><span style={LS}>Jour</span><select value={cForm.day} onChange={e=>setCForm({...cForm,day:e.target.value})} style={IS}>{DAYS.map(d=><option key={d}>{d}</option>)}</select></div>
-              <div><span style={LS}>Début</span><select value={cForm.start} onChange={e=>setCForm({...cForm,start:e.target.value})} style={IS}>{HOURS.map(h=><option key={h}>{h}</option>)}</select></div>
-              <div><span style={LS}>Fin</span><select value={cForm.end} onChange={e=>setCForm({...cForm,end:e.target.value})} style={IS}>{HOURS.map(h=><option key={h}>{h}</option>)}</select></div>
+              <div><span style={LS}>Début (ex: 8h00)</span><input value={cForm.start} onChange={e=>setCForm({...cForm,start:e.target.value})} style={IS} placeholder='8h00'/></div>
+              <div><span style={LS}>Fin (ex: 9h00)</span><input value={cForm.end} onChange={e=>setCForm({...cForm,end:e.target.value})} style={IS} placeholder='9h00'/></div>
               <div><span style={LS}>Matière</span><select value={cForm.subject} onChange={e=>setCForm({...cForm,subject:e.target.value})} style={IS}><option value=''>Choisir...</option>{subjects.map(s=><option key={s}>{s}</option>)}</select></div>
               <div><span style={LS}>Professeur</span><input value={cForm.teacher} onChange={e=>setCForm({...cForm,teacher:e.target.value})} style={IS} placeholder='Nom'/></div>
             </div>
@@ -1296,20 +1295,6 @@ function Settings({ data, save }) {
 
 // ── APP ────────────────────────────────────────────────────────────────────────
 export default function App() {
-useEffect(() => {
-  const loadData = async () => {
-
-    const { data, error } = await supabase
-      .from('homework')
-      .select('*')
-
-    console.log("📦 HOMEWORK DATA:", data)
-    console.log("❌ ERROR:", error)
-
-  }
-
-  loadData()
-}, [])
   const [data, setData]         = useState(null);
   const [session, setSession]   = useState(null);
   const [page, setPage]         = useState('dashboard');
